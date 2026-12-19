@@ -1,0 +1,4 @@
+*.o *.obj *.so *.dylib *.dll *.a *.lib
+.vscode/
+DS_Store Thumbs.db *~
+.dSYM/ .pdb core vgcore.

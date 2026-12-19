@@ -1,0 +1,18 @@
+Bonjour !
+Ceci est un fichier de test pour la copie de fichiers système en C. Il sera lu par blocs de 1024 octets via read() et copié via write().
+La programmation systeme permet d'interagir directement avec le systeme d'exploitation. 
+En langage C, les appels systeme comme open, read, write et close offrent un controle precis sur les descripteurs de fichiers.
+Contrairement aux fonctions de haut niveau de la bibliotheque standard telles que fopen ou fread, ces primitives ne gerent pas de tampon interne automatique. 
+Le programmeur doit donc allouer lui-meme un tableau d'octets en memoire pour transferer les donnees par blocs.
+
+Dans un reseau informatique, la communication entre deux machines repose sur le modele client-serveur et l'utilisation de sockets. 
+Le protocole TCP garantit un transfert fiable, ordonne et oriente connexion, ce qui est ideal pour des services comme HTTP, SSH ou le transfert de fichiers. 
+A l'inverse, le protocole UDP fonctionne sans connexion et privilegie la rapidite au detriment de la garantie de livraison, ce qui le rend particulierement adapte aux flux temps reel comme la voix sur IP ou les jeux en ligne.
+La gestion de la memoire et des processus constitue un autre pilier fondamental. 
+Lorsqu'un programme cree un nouveau processus via l'appel systeme fork, le systeme d'exploitation duplique l'espace d'adressage du parent pour donner naissance a un enfant independant. 
+Pour faire collaborer plusieurs fils d'execution au sein d'un meme processus, on utilise des threads qui partagent la meme memoire mais necessitent des mecanismes de synchronisation stricts comme les mutex, les variables de condition ou les semaphores afin d'eviter les conditions de course.
+Enfin, la communication inter-processus regroupe plusieurs outils essentiels. 
+Les tubes anonymes permettent un echange unidirectionnel simple de type FIFO entre un parent et son enfant. 
+La memoire partagee offre des performances optimales puisqu'aucune copie de donnees n'est effectuee par le noyau entre les processus. 
+Ce mecanisme reste cependant delicat a manipuler sans un verrouillage adapte, car deux programmes ecrivant simultanement au meme endroit risquent de corrompre l'ensemble du segment commun.
+Lorsque vous executez le programme de copie sur ce fichier, la boucle principale lit un premier bloc de 1024 octets, puis un deuxieme bloc de 1024 octets, et enfin un dernier bloc contenant les 452 octets restants avant que read ne retourne 0 pour signaler la fin du fichier. Chaque bloc lu est immediatement ecrit dans le fichier de destination. Cette approche reste simple, fiable et tres efficace pour les petits comme pour les grands fichiers.
